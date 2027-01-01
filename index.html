@@ -90,6 +90,7 @@ function thumb(id){return'<img loading="lazy" alt="" src="https://i.ytimg.com/vi
 function drawSongs(){var l=D.songs.slice();if(sortBy==='views')l.sort(function(a,b){return b.v-a.v});if(sortBy==='day')l.sort(function(a,b){return(b.day||0)-(a.day||0)});if(sortBy==='new')l.sort(function(a,b){return a.pub<b.pub?1:-1});
 var ago=Math.max(0,Math.round((Date.now()-D.last)/6e4));
 $('body').innerHTML='<h1>노래 '+l.length+'곡</h1><p class="soft">'+(ago<60?ago+'분':Math.round(ago/60)+'시간')+' 전에 확인한 조회수</p>'+pick([['near','달성 가까운 순'],['views','조회수 순'],['day','많이 오르는 순'],['new','최신 순']],sortBy)+
+((sortBy==='near'||sortBy==='day')&&l.length&&l.every(function(s){return s.day===null})?'<p class="soft" style="padding:8px 0">아직 속도를 계산하는 중이라 남은 조회수 순으로 보여드려요.</p>':'')+
 l.map(function(s){return'<button class="row" data-id="'+s.id+'">'+thumb(s.id)+'<span class="g"><span class="cut" style="display:block">'+esc(s.t)+'</span><span class="soft">'+esc(s.next)+'까지 '+num(s.left)+'</span></span><span class="n">'+num(s.v)+'<br><span class="soft">'+(s.day===null?'':'하루 +'+num(s.day))+'</span></span></button>'}).join('')}
 function chart(h){if(h.length<2)return'<p class="soft" style="padding:20px 0">그래프는 기록이 이틀 이상 쌓이면 나와요.</p>';
 var a=h[0][1],b=h[h.length-1][1],lo=Math.min(a,b),hi=Math.max(a,b,lo+1),t0=Date.parse(h[0][0]),t1=Date.parse(h[h.length-1][0]);
